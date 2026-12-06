@@ -24,6 +24,11 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/association", associationRoutes);
 app.use("/api/support", supportRoutes);
 
+app.get("/health", (req, res) => {
+  console.log("Ping reçu", new Date().toISOString());
+  res.status(200).send("ok");
+});
+
 app.get("*", (req, res) => {
   res.sendFile(path.join(__dirname, "../client/public/index.html"));
 });
