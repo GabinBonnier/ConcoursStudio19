@@ -1,7 +1,7 @@
 const bcrypt = require("bcryptjs");
 const prisma = require("../lib/prisma");
 const { sendCredentials } = require("../services/mail");
-const DATE_LIMITE_GLOBALE = "2026-06-15"; // Change la date ici
+const DATE_LIMITE_GLOBALE = "2027-03-08"; // Change la date ici
 
 function generateUsername(prenom, nom) {
   const base = (prenom + nom)
