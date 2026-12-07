@@ -2,6 +2,7 @@ const App = (() => {
   let currentUser = null;
   let currentAssociation = null;
   let currentGroupFile = null;
+  let newGroupFile = null;
   let editingGroupFile = null;
   let adminCurrentAssocId = null;
 
@@ -504,10 +505,10 @@ const App = (() => {
         .getElementById("new-groupe-couleur")
         ?.value.trim();
       if (couleur) fd.append("couleur", couleur);
-      if (currentGroupFile) fd.append("musique", currentGroupFile);
+      if (newGroupFile) fd.append("musique", newGroupFile);
       await API.association.createGroupe(fd);
       Toast.success("Groupe créé");
-      currentGroupFile = null;
+      newGroupFile = null;
       document.getElementById("form-create-groupe").reset();
       Dropzone.reset(document.getElementById("new-groupe-dropzone"));
       currentAssociation = await API.association.me();
@@ -820,6 +821,11 @@ const App = (() => {
       container.replaceChildren(element("p", "ia-error", error.message));
     }
   }
+
+  // Zone de dépôt du formulaire "Nouveau groupe"
+  Dropzone.bind(document.getElementById("new-groupe-dropzone"), (file) => {
+    newGroupFile = file;
+  });
 
   return {
     init,

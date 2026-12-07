@@ -463,8 +463,21 @@
           <label class="field__label">Catégorie *</label>
           <select id="new-groupe-categorie" class="field__select" required>
             <option value="" disabled selected>Choisir une catégorie...</option>
-            <option>Jazz Ados</option><option>Jazz Enfants</option><option>Jazz Adultes</option>
-            <option>Contemporain</option><option>Hip-Hop</option><option>Classique</option><option>Autre</option>
+            <optgroup label="Après-midi">
+              <option value="Après-midi · Enfant 6-9 ans (tous styles)">Enfant 6-9 ans (tous styles)</option>
+              <option value="Après-midi · Pré-Ados 10-13 ans (tous styles)">Pré-Ados 10-13 ans (tous styles)</option>
+            </optgroup>
+
+            <optgroup label="Soir">
+              <option value="Soir · Modern Jazz">Modern Jazz</option>
+              <option value="Soir · Contemporain">Contemporain</option>
+              <option value="Soir · Autres Styles">Autres Styles</option>
+            </optgroup>
+
+            <optgroup label="Urbain (hip hop, dancehall, street jazz)">
+              <option value="Urbain · Ados 14-17 ans">Ados 14-17 ans</option>
+              <option value="Urbain · Adultes +18 ans">Adultes +18 ans</option>
+            </optgroup>
           </select>
         </div>
         <div class="field">
@@ -477,7 +490,7 @@
           <div id="new-groupe-dropzone" class="dropzone dropzone--lg">
             <div class="dropzone__icon">🎵</div>
             <div class="dropzone__text">Glissez votre fichier ici ou cliquez pour choisir</div>
-            <div class="dropzone__hint dropzone__hint--gold">MP3 · MP4 · Max 500 Mo</div>
+            <div class="dropzone__hint dropzone__hint--gold">MP3 · MP4 · Max 50 Mo</div>
           </div>
           <p class="field__hint">Optionnel · Vous pourrez déposer la musique plus tard</p>
         </div>
@@ -521,7 +534,7 @@
       <div id="groupe-dropzone" class="dropzone">
         <div class="dropzone__icon">🎵</div>
         <div class="dropzone__text">Glissez ou cliquez pour choisir</div>
-        <div class="dropzone__hint dropzone__hint--gold">MP3 · MP4 · Max 500 Mo</div>
+        <div class="dropzone__hint dropzone__hint--gold">MP3 · MP4 · Max 50 Mo</div>
       </div>
       <button id="btn-upload-musique" class="btn btn--primary btn--block" style="margin-top:12px" onclick="App.uploadMusique()">Envoyer la musique</button>
     </main>
@@ -549,8 +562,19 @@
         <div class="field">
           <label class="field__label">Catégorie</label>
           <select id="edit-groupe-categorie" class="field__select">
-            <option>Jazz Ados</option><option>Jazz Enfants</option><option>Jazz Adultes</option>
-            <option>Contemporain</option><option>Hip-Hop</option><option>Classique</option><option>Autre</option>
+            <optgroup label="Après-midi">
+              <option value="Après-midi · Enfant 6-9 ans (tous styles)">Enfant 6-9 ans (tous styles)</option>
+              <option value="Après-midi · Pré-Ados 10-13 ans (tous styles)">Pré-Ados 10-13 ans (tous styles)</option>
+            </optgroup>
+            <optgroup label="Soir">
+              <option value="Soir · Modern Jazz">Modern Jazz</option>
+              <option value="Soir · Contemporain">Contemporain</option>
+              <option value="Soir · Autres Styles">Autres Styles</option>
+            </optgroup>
+            <optgroup label="Urbain (hip hop, dancehall, street jazz)">
+              <option value="Urbain · Ados 14-17 ans">Ados 14-17 ans</option>
+              <option value="Urbain · Adultes +18 ans">Adultes +18 ans</option>
+            </optgroup>
           </select>
         </div>
         <div class="field">

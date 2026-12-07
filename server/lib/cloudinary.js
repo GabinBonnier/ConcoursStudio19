@@ -19,7 +19,7 @@ const storage = new CloudinaryStorage({
 
 const upload = multer({
   storage,
-  limits: { fileSize: 500 * 1024 * 1024 },
+  limits: { fileSize: 50 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
     const allowed = ["audio/mpeg", "video/mp4", "audio/mp4", "audio/mp3"];
     if (allowed.includes(file.mimetype)) {
