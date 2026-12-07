@@ -5,7 +5,8 @@ const FROM = process.env.MAIL_FROM;
 const ADMIN_EMAIL = process.env.ADMIN_NOTIFICATION_EMAIL;
 const siteUrl = process.env.APP_URL || "https://studio19.onrender.com";
 
-async function sendCredentials({ to, nomAssociation, username, password }) {
+async function sendCredentials({ to, nomAssociation, username, password, isAdmin = false }) {
+  const guideUrl = `${siteUrl.replace(/\/$/, "")}/guides/${isAdmin ? "guide-admin" : "guide-association"}.pdf`;
   const { error } = await resend.emails.send({
     from: FROM,
     to,
@@ -22,6 +23,10 @@ async function sendCredentials({ to, nomAssociation, username, password }) {
         </div>
         <div style="text-align:center;margin:24px 0">
           <a href="${siteUrl}" style="display:inline-block;padding:12px 28px;background:#c9a227;color:#1a1a1a;font-weight:bold;border-radius:6px;text-decoration:none;font-family:Georgia,serif;letter-spacing:1px">Se connecter à son espace</a>
+        </div>
+
+        <div style="text-align:center;margin:24px 0">
+          <a href="${guideUrl}" style="display:inline-block;padding:12px 28px;background:#c9a227;color:#1a1a1a;font-weight:bold;border-radius:6px;text-decoration:none;font-family:Georgia,serif;letter-spacing:1px">Voir le guide d'utilisation</a>
         </div>
 
         <div style="text-align:center;margin:24px 0">

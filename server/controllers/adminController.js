@@ -251,6 +251,7 @@ async function createAdmin(req, res) {
   await sendCredentials({
     to: email,
     nomAssociation: "Panel Admin Studio 19",
+    isAdmin: true,
     username,
     password: plainPassword,
   });
